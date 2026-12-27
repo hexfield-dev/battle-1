@@ -1,0 +1,35 @@
+; Как клиент рисует бой: какие объекты стоят на поле и какой моделью, цвета участников, облик
+; клетки и как показать факт. Данные: модели и формы — закрытый набор клиента, ядро сверяет
+; файл с объявлениями пакета при загрузке.
+(participant battle/side :colors ((64 115 217) (204 64 51)))
+
+(decor cliff :when (:impassable true) :model (outcrop granite))
+
+; Отряд — человек в цвете стороны: крестьяне с вилами, рыцари с копьём
+(object battle/stack
+  :model (by :unit (peasant (human :weapon (pitchfork))) (knight (human :weapon (spear))))
+  :color :side
+  :number :count)
+
+; Шаг идёт к клетке; удар — стек бьёт стек врукопашную, урон встаёт над целью, когда удар
+; доходит; погибший стек падает и уходит в землю
+(fact battle/stepped :show (move :object :stack :from :from :to :to))
+(fact battle/damaged :show (strike :source :source :target :target :style melee :number :dealt))
+(fact battle/died :show (die :object :stack))
+
+; Под курсором на цели окно говорит, сколько останется в отрядах
+(forecast battle/stack :show (count))
+
+; Рядом со статусом — лента ходов: чей ход идёт и кто за ним
+(turns main)
+
+; Панель хода отряда внизу: кнопки на своих местах, даже когда варианта нет — отряд уже шёл или
+; бить некого; цифры выбирают вариант
+
+(hud
+  (column :align stretch :justify end
+    (options
+      (for battle/act
+        (option walk :icon footprints :key 1)
+        (option strike :icon swords :key 2)
+        (option end :icon hourglass :key 0)))))

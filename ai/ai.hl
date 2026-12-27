@@ -1,0 +1,25 @@
+(module ai :use (battle))
+
+;; evaluate — оценка позиции для стороны, число от -1 (проиграно) до 1 (выиграно). Её читает
+;; компьютер там, где не доигрывает партию до конца. Здесь — доля всего здоровья на поле, что у
+;; стороны, против доли противника; отряд, который ещё не снят с поля, — без здоровья.
+(define (stack-health s)                         ; здоровье отряда, всё
+  (max 0 (+ (* (- (prop s :count) 1) (battle/unit-prop s :health)) (prop s :top))))
+;; formula — значение мира по аргументам: ядро считает его на позицию раз, сколько бы его ни
+;; читали. Обе стороны оцениваются в одной транзакции, и здоровье каждой считает первая, а
+;; вторая берёт готовое.
+(define side-health
+  (formula :args '((:side (ref battle/side)))
+           :base (lambda (side)
+                   (fold + 0 (map stack-health
+                                  (filter (lambda (s) (equal? (prop s :side) side))
+                                          (objects battle/stack)))))
+           :type 'int))
+(define worth
+  (evaluate (lambda (me)
+              (let ((all  (fold + 0 (map (lambda (x) (value side-health x)) (objects battle/side))))
+                    (mine (value side-health me)))
+                (if (= all 0) 0 (/ (- (* 2 mine) all) all))))))
+
+(define balanced
+  (ai-profile :default true :evaluations (list worth)))

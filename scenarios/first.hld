@@ -1,0 +1,6 @@
+(scenario first
+  :sides (a b)
+  :field (:q (0 4) :r (-1 1)
+          :cells (([1 0] :impassable true)))
+  :stacks ((:side a :unit peasant :count 12 :at [0 0])
+           (:side b :unit knight  :count 2  :at [3 0])))

@@ -1,0 +1,13 @@
+(package battle-1
+  :version (1 0 0)                       ; версия, под которой выходит релиз пакета
+  :rules (rules/battle.hl)               ; код: вычисляется, в этом порядке
+  :ai (ai/ai.hl)
+  :data (data/units.hld)                 ; данные: записи каталогов, по их схемам
+  :scenarios (scenarios/first.hld)       ; данные: сценарии
+  :menu (menu.hld)                       ; данные: меню, которым игрок открывает пакет
+  :show (show.hld)                       ; данные: как клиент рисует бой
+  :tutorials (tutorials/basics.hld)      ; данные: уроки
+  :keys (i18n/keys.hld)
+  :i18n (i18n/ru.hld i18n/en.hld)        ; данные: тексты меню и сценариев, файл на язык
+  :steps 20000                           ; предел шагов одной транзакции: худшая в сериях 3687, ×4 с запасом
+  :language ru)                          ; основной язык текстов

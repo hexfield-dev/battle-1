@@ -1,0 +1,2 @@
+(battle/unit peasant :health 3  :attack 1 :range 3)
+(battle/unit knight  :health 10 :attack 4 :range 2)

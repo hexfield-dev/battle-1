@@ -1,0 +1,53 @@
+; Урок минимального боя: подойти к рыцарям, ударить, закончить ход и добить
+(tutorial basics
+  :scenario first
+  :seats (player script)
+
+  (state hello
+    :say tutorial.basics.hello
+    :focus ((at [0 0]) (at [3 0]))
+    :allow ()
+    :on (((next) order)))
+
+  (state order
+    :say tutorial.basics.order
+    :focus ((cells [1 0]))
+    :allow ()
+    :on (((next) approach)))
+
+  (state approach
+    :say tutorial.basics.approach
+    :focus ((cells [2 0]) (ui option walk))
+    :allow ((walk :to (cells [2 0])))
+    :on (((answer walk) strike)))
+
+  (state strike
+    :say tutorial.basics.strike
+    :focus ((at [3 0]) (ui option strike))
+    :allow ((strike :target (at [3 0])) (end))
+    :on (((answer strike) end-turn)
+         ((answer end) missed)))
+
+  (state missed
+    :say tutorial.basics.missed
+    :reply ((strike :target (at [2 0])) (end))
+    :allow ()
+    :on (((next) restart)))
+
+  (state end-turn
+    :say tutorial.basics.end-turn
+    :focus ((ui option end))
+    :allow ((end))
+    :on (((answer end) finish)))
+
+  (state finish
+    :say tutorial.basics.finish
+    :reply ((strike :target (at [2 0])) (end))
+    :focus ((at [3 0]))
+    :allow ((strike :target (at [3 0])))
+    :on (((outcome win) won)))
+
+  (state won
+    :say tutorial.basics.won
+    :passed true
+    :on (((next) (battle first :seats (player ai))))))
