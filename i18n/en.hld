@@ -1,6 +1,7 @@
 (i18n en
   (package.title "Minimal battle")
   (package.description "A minimal battle on a small field, the reference of the engine.")
+  (package.rules "To win, destroy every stack of the opponent.\n\nStacks take turns, each once a round, the ones with the weaker attack first. In its turn a stack may walk once and strike an enemy on a neighbouring cell once, in any order. It may do only one of the two or end the turn at once. No one passes through the rock or through another stack.\n\nThe damage of a strike is the number of fighters in the stack times the attack of one. There is no strike back. The fewer fighters are left, the weaker the stack strikes.\n\nA peasant has 3 health and attack 1, and walks up to three cells a turn. A knight has 10 health and attack 4, and walks up to two.\n\nWatch the distance: if you come close and do not strike, the opponent strikes first.")
   (scenario.first.title "First battle")
   (scenario.first.description "Militia against knights by a single rock.")
   (choice.battle/act.walk "Walk")

@@ -1,5 +1,4 @@
 (package battle-1
-  :version (1 0 0)                       ; версия, под которой выходит релиз пакета
   :rules (rules/battle.hl)               ; код: вычисляется, в этом порядке
   :ai (ai/ai.hl)
   :data (data/units.hld)                 ; данные: записи каталогов, по их схемам

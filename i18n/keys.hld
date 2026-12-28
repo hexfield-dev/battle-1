@@ -1,6 +1,7 @@
 (keys
   (package.title)
   (package.description)
+  (package.rules)
   (scenario.first.title)
   (scenario.first.description)
   (choice.battle/act.walk)
