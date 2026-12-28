@@ -63,14 +63,14 @@
 (record hit :source :target :amount)
 
 ;; Факт — запись «что произошло»: отряд шагнул, получил урон, погиб. fact строит вид записи —
-;; конструктор, как у record, — и задаёт ядру типы полей. Имя здесь повторяется: вид записи
-;; печатается им вместе с модулем (#<battle/stepped …>), ядро сверяет его с именем define.
-;; Факты идут в журнал и игрокам: по ним отрисовка понимает, что показать. Она берёт только
-;; поля самого факта, поэтому кто бил и кого — отдельные поля, а не запись hit.
-(define stepped (fact 'stepped :fields '((:stack (ref stack)) (:from hex) (:to hex))))
+;; конструктор, как у record, — и задаёт ядру типы полей. Имя факту даёт define: вид записи
+;; печатается им вместе с модулем (#<battle/stepped …>). Факты идут в журнал и игрокам: по ним
+;; отрисовка понимает, что показать. Она берёт только поля самого факта, поэтому кто бил и
+;; кого — отдельные поля, а не запись hit.
+(define stepped (fact :fields '((:stack (ref stack)) (:from hex) (:to hex))))
 (define damaged
-  (fact 'damaged :fields '((:source (ref stack)) (:target (ref stack)) (:dealt int) (:killed int))))
-(define died (fact 'died :fields '((:stack (ref stack)) (:side (ref side)) (:at hex))))
+  (fact :fields '((:source (ref stack)) (:target (ref stack)) (:dealt int) (:killed int))))
+(define died (fact :fields '((:stack (ref stack)) (:side (ref side)) (:at hex))))
 
 ;;; ─── Часы ────────────────────────────────────────────────────────────────────────
 
@@ -124,14 +124,15 @@
 ;; Первым в op стоит список параметров, у каждого имя и тип. По нему ядро сверяет аргументы там,
 ;; где правила ставят намерение. Тип по имени scenario — запись сценария, (this-scenario).
 ;; Конструкторы набора:
-;;   (batch изменение …)                — набор: изменения и факты, применяются разом;
+;;   (batch изменение …)                — набор: изменения, факты и списки из них, применяются
+;;                                        разом;
 ;;   (create номер вид :свойство знач …) — создать объект;
 ;;   (new-id)                           — временный номер нового объекта внутри этого пакета.
 ;; deploy расставляет отряды из сценария одним набором: так каждый новый отряд сразу
 ;; ссылается на свою сторону. participant даёт объект-участник по имени из сценария.
 (define deploy
   (op ((scenario scenario))
-      :body (apply batch
+      :body (batch
               (map (lambda (e)
                      (create (new-id) stack
                              :unit (get e :unit) :side (participant (get e :side))
